@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お問い合わせフォーム（Google Form プレースホルダー）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 4px 2px 24px;
+      font-family: "Montserrat", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #333;
+      background: #fff;
+    }
+    .setup-banner {
+      background: #e7f5fe;
+      border: 1px solid #b6d6ec;
+      border-left: 4px solid #2c4960;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #2c4960;
+    }
+    .setup-banner code {
+      background: rgba(44, 73, 96, 0.08);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    label.field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #444;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5d5d5;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+    }
+    input[type="date"],
+    select {
+      padding: 8px 10px;
+      border: 1px solid #d5d5d5;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #333;
+      cursor: pointer;
+    }
+    .submit-btn {
+      display: inline-block;
+      background: #2c4960;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #21384a;
+    }
+    .notice {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: #fff8e1;
+      border: 1px solid #f0c36d;
+      color: #6b4e00;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="setup-banner">
+    <strong>Google Form 埋め込み準備完了:</strong>
+    <code>お問合せ/index.html</code> の <code>#google-form-iframe</code> の <code>src</code> を Google Form の埋め込み URL（<code>https://docs.google.com/forms/d/e/.../viewform?embedded=true</code>）に差し替えてください。以下は元のフォーム項目（7項目）のプレビューです。
+  </div>
+
+  <form id="preview-form">
+    <div class="field">
+      <label class="field-label" for="f-name">お名前</label>
+      <input id="f-name" type="text" name="your-name" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-email">メールアドレス</label>
+      <input id="f-email" type="email" name="your-email" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-tel">電話番号</label>
+      <input id="f-tel" type="tel" name="tel-570" required>
+    </div>
+
+    <div class="field">
+      <span class="field-label">無料体験（任意）</span>
+      <label class="checkbox-label">
+        <input type="checkbox" name="trial" value="希望"> 希望
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-date">日時（任意）</label>
+      <input id="f-date" type="date" name="date-178" max="2031-12-07">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-course">コース（任意）</label>
+      <select id="f-course" name="menu-742">
+        <option value="">---</option>
+        <option value="小学生">小学生</option>
+        <option value="中学生">中学生</option>
+        <option value="高校生">高校生</option>
+        <option value="大人">大人</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-msg">メッセージ (任意)</label>
+      <textarea id="f-msg" name="your-message" rows="8"></textarea>
+    </div>
+
+    <button class="submit-btn" type="submit">この内容で送信</button>
+    <div id="preview-notice" class="notice">
+      これは Google Form 差し替え前のプレビューです。本番公開前に <code>お問合せ/index.html</code> の iframe <code>src</code> に Google Form の埋め込み URL を設定してください。
+    </div>
+  </form>
+
+  <script>
+    document.getElementById("preview-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("preview-notice").style.display = "block";
+    });
+  </script>
+</body>
+</html>
